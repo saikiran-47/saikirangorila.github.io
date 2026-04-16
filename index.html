@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Kiran Gorila — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface2: #f0ede8;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --text: #1a1917;
+    --muted: #6b6860;
+    --accent: #3d5a99;
+    --accent-bg: #eef2fa;
+    --accent2: #0f7b6c;
+    --accent2-bg: #e6f5f2;
+    --accent3: #b85c00;
+    --accent3-bg: #fdf0e6;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Plus Jakarta Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(247,246,242,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border2);
+  }
+  .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.04em; font-weight: 500; }
+  .nav-links { display: flex; gap: 2.5rem; font-size: 13px; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero-wrap { max-width: 1120px; margin: 0 auto; padding: 8rem 3rem 5rem; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: center; }
+
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
+    display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 28px; height: 1.5px; background: var(--accent); }
+
+  h1 { font-family: var(--serif); font-size: clamp(2.6rem, 4.5vw, 3.8rem); font-weight: 400; line-height: 1.12; margin-bottom: 1.5rem; }
+  h1 em { font-style: italic; color: var(--accent); }
+
+  .hero-desc { font-size: 15px; color: var(--muted); line-height: 1.85; margin-bottom: 2.25rem; max-width: 460px; }
+
+  .hero-cta { display: flex; gap: 0.875rem; flex-wrap: wrap; }
+  .btn-primary { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; font-weight: 500; padding: 0.75rem 1.75rem; background: var(--accent); color: #fff; border: none; border-radius: 6px; cursor: pointer; transition: background 0.2s; display: inline-block; }
+  .btn-primary:hover { background: #2d4880; }
+  .btn-outline { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; font-weight: 500; padding: 0.75rem 1.75rem; background: transparent; color: var(--muted); border: 1px solid var(--border2); border-radius: 6px; cursor: pointer; transition: all 0.2s; display: inline-block; }
+  .btn-outline:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-bg); }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border2); border: 1px solid var(--border2); border-radius: 16px; overflow: hidden; }
+  .stat-cell { background: var(--surface); padding: 1.75rem 1.5rem; }
+  .stat-number { font-family: var(--serif); font-size: 2.6rem; color: var(--text); line-height: 1; margin-bottom: 0.4rem; }
+  .stat-number span { font-size: 1.5rem; color: var(--accent); }
+  .stat-label { font-size: 11px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  section { max-width: 1120px; margin: 0 auto; padding: 5.5rem 3rem; }
+
+  .section-label { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; display: flex; align-items: center; gap: 1rem; margin-bottom: 2.75rem; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border2); max-width: 220px; }
+
+  h2 { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 400; }
+
+  .exp-list { display: flex; flex-direction: column; border: 1px solid var(--border2); border-radius: 16px; overflow: hidden; }
+  .exp-item { background: var(--surface); padding: 2.25rem 2.5rem; display: grid; grid-template-columns: 185px 1fr; gap: 3rem; border-bottom: 1px solid var(--border); transition: background 0.2s; }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-item:hover { background: #fdfcfa; }
+
+  .exp-company { font-weight: 600; font-size: 15px; color: var(--text); margin-bottom: 0.3rem; }
+  .exp-period { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .exp-industry { display: inline-block; margin-top: 0.85rem; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 4px; font-weight: 500; }
+  .tag-health { color: var(--accent2); background: var(--accent2-bg); }
+  .tag-fintech { color: var(--accent3); background: var(--accent3-bg); }
+  .tag-ecomm { color: var(--accent); background: var(--accent-bg); }
+
+  .exp-role { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .exp-bullets li { font-size: 14px; color: var(--muted); padding-left: 1.1rem; position: relative; line-height: 1.7; }
+  .exp-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--border2); }
+  .exp-bullets li strong { color: var(--text); font-weight: 500; }
+
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.1rem; }
+  .skill-tag { font-family: var(--mono); font-size: 10px; color: var(--muted); background: var(--surface2); border: 1px solid var(--border2); padding: 3px 9px; border-radius: 4px; }
+
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border2); border: 1px solid var(--border2); border-radius: 16px; overflow: hidden; }
+  .proj-card { background: var(--surface); padding: 2.25rem; transition: background 0.2s; }
+  .proj-card:hover { background: #fdfcfa; }
+  .proj-number { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 1rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .proj-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; margin-bottom: 0.8rem; line-height: 1.35; }
+  .proj-desc { font-size: 14px; color: var(--muted); line-height: 1.75; margin-bottom: 1.25rem; }
+  .proj-highlight { background: var(--accent-bg); border-left: 2.5px solid var(--accent); padding: 0.7rem 1rem; border-radius: 0 6px 6px 0; margin-bottom: 1.1rem; font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 500; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border2); border: 1px solid var(--border2); border-radius: 16px; overflow: hidden; }
+  .skill-group { background: var(--surface); padding: 1.85rem; }
+  .skill-group-title { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.1rem; font-weight: 500; }
+  .skill-list { display: flex; flex-direction: column; gap: 0.55rem; }
+  .skill-item { font-size: 13.5px; color: var(--muted); display: flex; align-items: center; gap: 0.6rem; }
+  .skill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; opacity: 0.6; }
+
+  .edu-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .edu-card { background: var(--surface); border: 1px solid var(--border2); border-radius: 12px; padding: 1.75rem; }
+  .edu-degree { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; margin-bottom: 0.3rem; }
+  .edu-field { font-size: 13px; color: var(--muted); margin-bottom: 0.75rem; }
+  .edu-school { font-weight: 600; font-size: 14px; }
+  .edu-period { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.06em; margin-top: 0.25rem; }
+
+  .cert-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .cert-card { background: var(--surface); border: 1px solid var(--border2); border-radius: 12px; padding: 1.6rem; display: flex; flex-direction: column; gap: 0.4rem; transition: border-color 0.2s; }
+  .cert-card:hover { border-color: var(--accent); }
+  .cert-icon { width: 34px; height: 34px; border-radius: 8px; margin-bottom: 0.6rem; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; font-weight: 500; }
+  .cert-icon-azure { background: #e8f0fc; color: #185abc; border: 1px solid #c5d5f5; }
+  .cert-icon-tata { background: var(--accent-bg); color: var(--accent); border: 1px solid #c9d8f0; }
+  .cert-icon-lss { background: var(--accent2-bg); color: var(--accent2); border: 1px solid #b3ddd7; }
+  .cert-name { font-size: 13.5px; font-weight: 500; line-height: 1.45; }
+  .cert-issuer { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  .contact-card { background: var(--surface); border: 1px solid var(--border2); border-radius: 16px; padding: 3.5rem; text-align: center; }
+  .contact-card h2 { margin-bottom: 0.75rem; }
+  .contact-card p { color: var(--muted); margin-bottom: 2.25rem; font-size: 15px; }
+  .contact-links { display: flex; justify-content: center; gap: 0.875rem; flex-wrap: wrap; }
+  .contact-link { font-family: var(--mono); font-size: 12px; font-weight: 500; padding: 0.7rem 1.5rem; border: 1px solid var(--border2); border-radius: 6px; color: var(--muted); transition: all 0.2s; }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-bg); }
+  .contact-link.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .contact-link.primary:hover { background: #2d4880; }
+
+  footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem 3rem; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-eyebrow { animation: fadeUp 0.55s ease 0.1s both; }
+  h1 { animation: fadeUp 0.55s ease 0.2s both; }
+  .hero-desc { animation: fadeUp 0.55s ease 0.3s both; }
+  .hero-cta { animation: fadeUp 0.55s ease 0.4s both; }
+  .stats-grid { animation: fadeUp 0.55s ease 0.3s both; }
+
+  @media (max-width: 800px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-wrap { padding: 6rem 1.5rem 3rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+    .proj-grid, .skills-grid, .cert-row, .edu-row { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">saikiran.gorila</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero-wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Data Analyst · Saint Louis, MO</div>
+      <h1>Turning data into <em>decisions</em> that matter</h1>
+      <p class="hero-desc">4+ years delivering high-impact analytics across healthcare, financial services, and e-commerce. Currently at CVS Health building Power BI dashboards and automated pipelines that drive executive strategy.</p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn-primary">View experience</a>
+        <a href="https://www.linkedin.com/in/saikiran-gorila-61321a2a9/" target="_blank" class="btn-outline">LinkedIn ↗</a>
+        <a href="#contact" class="btn-outline">Contact</a>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <div class="stat-number">4<span>+</span></div>
+        <div class="stat-label">Years experience</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">99<span>%+</span></div>
+        <div class="stat-label">Data accuracy</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">5<span>M+</span></div>
+        <div class="stat-label">Records processed</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">50<span>+</span></div>
+        <div class="stat-label">Stakeholders served</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div>
+        <div class="exp-company">CVS Health</div>
+        <div class="exp-period">Jun 2025 — Present</div>
+        <div class="exp-industry tag-health">Healthcare</div>
+      </div>
+      <div>
+        <div class="exp-role">Data Analyst</div>
+        <ul class="exp-bullets">
+          <li>Engineered <strong>3 Power BI dashboards</strong> with star schema models and advanced DAX, enabling real-time SLA/TAT compliance tracking for 50+ staff</li>
+          <li>Automated weekly Python reporting pipelines, reducing outlier detection to <strong>under 1 hour</strong> and accelerating review cycles by ~60%</li>
+          <li>Designed scenario analyses and sensitivity testing on claims data, quantifying financial risks for leadership</li>
+          <li>Optimized SQL queries across <strong>15+ operational metrics</strong>, standardizing source selection enterprise-wide</li>
+          <li>Validated AI-driven analytics by cross-referencing model outputs against SQL source records before deployment</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="skill-tag">Power BI</span><span class="skill-tag">DAX</span><span class="skill-tag">SQL</span><span class="skill-tag">Python</span><span class="skill-tag">Azure</span><span class="skill-tag">Healthcare Analytics</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div>
+        <div class="exp-company">FIS Global</div>
+        <div class="exp-period">Jul 2024 — May 2025</div>
+        <div class="exp-industry tag-fintech">Fintech</div>
+      </div>
+      <div>
+        <div class="exp-role">Data Analyst</div>
+        <ul class="exp-bullets">
+          <li>Built financial tradeoff models and forecasts using <strong>Python (scikit-learn, pandas)</strong> to support quarterly planning cycles</li>
+          <li>Engineered <strong>Spark SQL reconciliation pipelines on Databricks</strong>, surfacing critical discrepancies during large-scale migrations</li>
+          <li>Architected exception flagging workflows sustaining <strong>99%+ data accuracy</strong> across 5+ active dashboards</li>
+          <li>Processed and validated <strong>5M+ financial records</strong>, ensuring compliance of monthly reporting deliverables</li>
+          <li>Translated technical findings into executive-ready narrative reports, accelerating UAT sign-off timelines</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="skill-tag">Databricks</span><span class="skill-tag">Spark SQL</span><span class="skill-tag">Snowflake</span><span class="skill-tag">Python</span><span class="skill-tag">Financial Analysis</span><span class="skill-tag">ETL</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div>
+        <div class="exp-company">Cognizant</div>
+        <div class="exp-period">Dec 2019 — Jul 2022</div>
+        <div class="exp-industry tag-ecomm">E-Commerce</div>
+      </div>
+      <div>
+        <div class="exp-role">Data Analyst</div>
+        <ul class="exp-bullets">
+          <li>Developed <strong>RFM scoring and behavioral clustering models</strong>, segmenting 500K+ customers to identify high-risk churn cohorts</li>
+          <li>Generated retention recommendations that measurably reduced churn, reallocating budgets toward highest-ROI channels</li>
+          <li>Designed and maintained <strong>5 Power BI dashboards</strong> tracking conversion rates and retention trends</li>
+          <li>Executed A/B test analyses (t-tests, chi-square) to evaluate digital campaigns and optimize spend allocation</li>
+          <li>Authored KPI definitions and data source mapping docs, reducing new analyst onboarding time</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="skill-tag">SQL</span><span class="skill-tag">Python</span><span class="skill-tag">Power BI</span><span class="skill-tag">A/B Testing</span><span class="skill-tag">RFM Analysis</span><span class="skill-tag">Customer Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-number">01 — Predictive Analytics</div>
+      <div class="proj-title">Video Game Sales Analysis</div>
+      <p class="proj-desc">Engineered a multivariate regression model in R/RStudio to forecast global video game sales across 16,000+ titles. Applied EDA and sensitivity analysis to identify revenue drivers by genre, platform, and region.</p>
+      <div class="proj-highlight">MAE of 0.114 — strong predictive performance validated at scale</div>
+      <div class="exp-tags">
+        <span class="skill-tag">R / RStudio</span><span class="skill-tag">Regression</span><span class="skill-tag">EDA</span><span class="skill-tag">Sensitivity Analysis</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-number">02 — Forecasting & Scenario Modeling</div>
+      <div class="proj-title">Climate Change Policy Analysis</div>
+      <p class="proj-desc">Modeled 3 climate policy scenarios using regression and time-series smoothing. Automated Python data ingestion for large-scale climate datasets. Designed interactive dashboards for strategic decision-makers.</p>
+      <div class="proj-highlight">3 policy scenarios compared with quantified economic tradeoffs</div>
+      <div class="exp-tags">
+        <span class="skill-tag">Python</span><span class="skill-tag">Time-Series</span><span class="skill-tag">Scenario Modeling</span><span class="skill-tag">Tableau</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">Technical skills</div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages & Analysis</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot"></span>Advanced SQL (CTEs, Window Functions)</div>
+        <div class="skill-item"><span class="skill-dot"></span>Python (pandas, NumPy, scikit-learn)</div>
+        <div class="skill-item"><span class="skill-dot"></span>R / RStudio</div>
+        <div class="skill-item"><span class="skill-dot"></span>Statistical Analysis</div>
+        <div class="skill-item"><span class="skill-dot"></span>RFM Scoring</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Visualization & BI</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot"></span>Power BI (DAX, Power Query)</div>
+        <div class="skill-item"><span class="skill-dot"></span>Tableau</div>
+        <div class="skill-item"><span class="skill-dot"></span>Looker Studio</div>
+        <div class="skill-item"><span class="skill-dot"></span>Excel (PivotTables, Power Pivot)</div>
+        <div class="skill-item"><span class="skill-dot"></span>Google Analytics</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Cloud & Big Data</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot"></span>Microsoft Azure</div>
+        <div class="skill-item"><span class="skill-dot"></span>Databricks (Spark SQL)</div>
+        <div class="skill-item"><span class="skill-dot"></span>Snowflake</div>
+        <div class="skill-item"><span class="skill-dot"></span>Azure Data Factory</div>
+        <div class="skill-item"><span class="skill-dot"></span>AWS S3</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Modeling & Forecasting</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot"></span>Scenario Analysis</div>
+        <div class="skill-item"><span class="skill-dot"></span>Sensitivity Testing</div>
+        <div class="skill-item"><span class="skill-dot"></span>Regression Modeling</div>
+        <div class="skill-item"><span class="skill-dot"></span>A/B Testing</div>
+        <div class="skill-item"><span class="skill-dot"></span>Trend Analysis</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Data Quality & ETL</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot"></span>Pre-publication validation</div>
+        <div class="skill-item"><span class="skill-dot"></span>Data reconciliation</div>
+        <div class="skill-item"><span class="skill-dot"></span>UAT facilitation</div>
+        <div class="skill-item"><span class="skill-dot"></span>ETL pipeline support</div>
+        <div class="skill-item"><span class="skill-dot"></span>Data lineage documentation</div>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Collaboration</div>
+      <div class="skill-list">
+        <div class="skill-item"><span class="skill-dot"></span>JIRA / Smartsheet</div>
+        <div class="skill-item"><span class="skill-dot"></span>Git</div>
+        <div class="skill-item"><span class="skill-dot"></span>Microsoft Teams</div>
+        <div class="skill-item"><span class="skill-dot"></span>Stakeholder requirements</div>
+        <div class="skill-item"><span class="skill-dot"></span>Metric definitions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-label">Education</div>
+  <div class="edu-row">
+    <div class="edu-card">
+      <div class="edu-degree">Master of Science</div>
+      <div class="edu-field">Computer and Information Sciences</div>
+      <div class="edu-school">Saint Louis University, USA</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Bachelor of Technology</div>
+      <div class="edu-field">Civil Engineering</div>
+      <div class="edu-school">Chaitanya Institute of Technology and Science, India</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Certifications</div>
+  <div class="cert-row">
+    <div class="cert-card">
+      <div class="cert-icon cert-icon-azure">AZ</div>
+      <div class="cert-name">Microsoft Certified: Azure Data Engineer Associate</div>
+      <div class="cert-issuer">Microsoft</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon cert-icon-tata">TV</div>
+      <div class="cert-name">Data Visualization: Empowering Business with Effective Insights</div>
+      <div class="cert-issuer">Tata Group</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon cert-icon-lss">GB</div>
+      <div class="cert-name">Lean Six Sigma Green Belt</div>
+      <div class="cert-issuer">Lean Six Sigma</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-card">
+    <h2>Let's connect</h2>
+    <p>Open to data analyst, BI analyst, and analytics engineering opportunities.</p>
+    <div class="contact-links">
+      <a href="mailto:skiran.gorila@gmail.com" class="contact-link primary">skiran.gorila@gmail.com</a>
+      <a href="https://www.linkedin.com/in/saikiran-gorila-61321a2a9/" target="_blank" class="contact-link">LinkedIn ↗</a>
+      <a href="tel:7864003983" class="contact-link">786-400-3983</a>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Sai Kiran Gorila &nbsp;·&nbsp; Data Analyst &nbsp;·&nbsp; Saint Louis, MO</footer>
+
+</body>
+</html>
